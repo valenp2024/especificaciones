@@ -1,0 +1,5 @@
+split2 :: [a] -> [([a], [a])]
+split2 xs = [(take i xs, drop i xs) | i <- [0..length xs]]
+
+split3 :: [a] -> [([a], [a], [a])]
+split3 xs = [(as, bs, cs) | (as, ys) <- split2 xs, (bs, cs) <- split2 ys]
