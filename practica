@@ -1,0 +1,146 @@
+main = putStrLn (deReversaMami "hola manola, cara de trola")
+
+-- ej 1
+cabeza :: [a] -> a
+cabeza [] = error "lista vacia no tiene cabeza"
+cabeza (x:xs) = x
+
+cola :: [a] -> [a]
+cola [] = []
+cola (x:xs) = xs
+
+ultimo :: [a] -> a
+ultimo [] = error "lista vacia no tiene ultimo"
+ultimo [a] = a
+ultimo (y:x:xs) = ultimo (x:xs)
+
+ultimo' :: [a] -> a
+ultimo' [] = error "lista vacia no tiene ultimo"
+ultimo' (x:xs) = cabeza (deReversaMami (x:xs))
+
+iniciales :: [a] -> [a]
+iniciales [] = []
+iniciales [a] = []
+iniciales (x:xs) = x : iniciales xs 
+
+-- ej 2
+deReversaMami :: [a] -> [a]
+deReversaMami [] = []
+deReversaMami (x:xs) = deReversaMami xs ++ [x] 
+
+-- ej 3
+mismaLista :: Eq a => [a] -> [a] -> Bool
+mismaLista [] [] = True
+mismaLista [] (x:xs) = False
+mismaLista (x:xs) [] = False
+mismaLista (x:xs) (y:ys) = (x == y) && mismaLista xs ys
+
+-- ej 4
+palindromo :: Eq a => [a] -> Bool
+palindromo x = x == deReversaMami x 
+
+--ej 5
+primo :: (Int, Int) -> Bool
+primo (x, y) | x <= 0 = undefined
+             | x == 1 = False
+             | y >= x = True
+             | x > 0 = if (mod x y) == 0 && y /= 1 && y /= x then False else primo (x, y + 1)
+
+-- ej 6
+primosHasta :: Int -> [Int]
+primosHasta n = [x | x <- [2..n-1], primo (x,1)]
+
+-- ej 7
+soloPrimos :: [Int] -> [Int]
+soloPrimos [] = []
+soloPrimos (x:xs) | primo (x,1) = x:soloPrimos xs
+                  | otherwise = soloPrimos xs
+
+-- ej 8
+cortar :: Int -> Int -> [Char] -> [Char]
+cortar n m [] = []
+cortar n m (x:xs) | n > m = error "segmento nulo"
+                  | otherwise = take (m-n+1) (drop (n-1) (x:xs))  
+
+-- ej 9
+digitos :: Int -> [Int]
+digitos x | 0 <= x && x < 10 = [x]
+          | (-10) < x && x < 0 = [(-x)]
+          |otherwise = digitos (abs(div x 10)) ++ [abs(mod x 10)] 
+
+-- ej 12
+natsDesde :: Int -> [Int]
+natsDesde x | x > 0 = [x..]
+            | otherwise = undefined
+
+-- ej 13 
+natsHasta :: Int -> [Int]
+natsHasta x | x > 0 = [1..x]
+            | otherwise = undefined
+
+--ej 22
+and' :: [Bool] -> Bool
+and' xs = foldr (&&) True xs
+
+--ej 23
+aux :: Int -> a -> Int 
+aux n _ = n+1
+
+tam :: [a] -> Int
+tam xs =  foldr (+) 0 (map (aux 0) xs)
+
+--ej 24
+succList :: [Int] -> [Int]
+succList xs = map ((+) 1) xs
+
+--ej 25
+o :: [Bool] -> Bool
+o xs = foldr (||) False xs
+
+listaALa2 :: [Int] -> [Int]
+listaALa2 xs | o (map ((>) 0) xs) = undefined
+             | otherwise = map ((^) 2) xs 
+
+--ej 26
+paresMayoresA10 :: [Int] -> [Int]
+paresMayoresA10 xs = [ x | x <- xs, even x, x > 10]
+
+--ej 27 
+divisores' :: (Int, Int) -> [Int]
+divisores' (x, i) | i > x/2 = []
+                  | mod x i == 0 = [i] ++ divisores' (x,i + 1)
+                  | otherwise = [] ++ divisores' (x,i + 1)
+
+--ej 28
+ocurreEn :: Eq a => [a] -> a -> Bool
+ocurreEn [] x = False
+ocurreEn (y:ys) x = x == y || ocurreEn ys x
+
+todosOcurrenEn' :: Eq a => [a] -> [a] -> Bool
+todosOcurrenEn' [] ys = True
+todosOcurrenEn' (x:xs) ys = ocurreEn ys x && todosOcurrenEn xs ys  
+
+todosOcurrenEn :: Eq a => [a] -> [a] -> Bool
+todosOcurrenEn xs ys = mismaLista xs [x | x <- xs, ocurreEn ys x]
+
+todosOcurrenEn'' :: Eq a => [a] -> [a] -> Bool
+todosOcurrenEn'' xs ys = foldr (&&) True (map (ocurreEn ys) xs)
+
+--ceci edition
+todosOcurrenEn''' :: Eq a => [a] -> [a] -> Bool
+todosOcurrenEn''' xs ys = and [elem x ys, x <- xs]
+
+--ej 29
+primosEntre2Y :: Int -> [Int]
+primosEntre2Y x = 2:[ y | y <- [3..x], primo (y,1) , y /= x]
+
+--ej 31
+prodCart :: [Int] -> [Int] -> [(Int,Int)]
+prodCart xs ys = [(x,y) | x <- xs, y <- ys]
+
+--ej 32
+propiedades :: (Int,I -> Bool
+propiedades n =
+
+e32 :: [Int]
+e32 = [x | x <- [1..5000], mod x ]
